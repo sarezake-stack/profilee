@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolia - A.dakshh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .browser-window {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .browser-header {
+            background: #e8e8e8;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #d0d0d0;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f57; }
+        .dot.yellow { background: #febc2e; }
+        .dot.green { background: #28c840; }
+
+        .browser-url {
+            flex: 1;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .portfolia-content {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            min-height: 600px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .logo::before {
+            content: '+ ';
+            margin-right: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #718096;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #2d3748;
+        }
+
+        .nav-menu a.active {
+            color: #667eea;
+        }
+
+        .top-right-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .upload-btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .profile-avatar-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ff6b6b;
+        }
+
+        .profile-header {
+            display: flex;
+            padding: 40px 40px 20px 40px;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .profile-image-large {
+            width: 180px;
+            height: 180px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .profile-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .pro-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .profile-subtitle {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .profile-location {
+            color: #a0aec0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-dark {
+            background: #2d3748;
+            color: white;
+        }
+
+        .btn-light {
+            background: white;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+
+        .profile-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .action-icon.orange { background: #ff6b6b; }
+        .action-icon.purple { background: #667eea; }
+        .action-icon.dark { background: #2d3748; }
+
+        .tabs-section {
+            padding: 0 40px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 40px;
+        }
+
+        .tab {
+            padding: 15px 0;
+            color: #718096;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            color: #2d3748;
+            border-bottom-color: #2d3748;
+        }
+
+        .tab sup {
+            font-size: 11px;
+        }
+
+        .projects-container {
+            padding: 30px 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-thumbnail {
+            background: #f7fafc;
+            border-radius: 8px;
+            height: 200px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .project-info {
+            padding: 5px 0;
+        }
+
+        .project-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .project-category {
+            color: #a0aec0;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-stats span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .projects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .browser-window {
+                border-radius: 0;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+            .profile-right {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .stats-row {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .tabs-section {
+                padding: 0 20px;
+                overflow-x: auto;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .top-nav {
+                padding: 15px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-image-large {
+                width: 140px;
+                height: 140px;
+            }
+
+            .profile-name {
+                font-size: 24px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="browser-window">
+    
+        <div class="browser-header">
+            <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="browser-url"> portfolia.com</div>
+        </div>
+
+     
+        <div class="portfolia-content">
+         
+            <div class="top-nav">
+                <div class="logo">Portfolia</div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="active">Designers</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Work</a></li>
+                    <li><a href="#">Go pro ⚡</a></li>
+                </ul>
+                <div class="top-right-buttons">
+                    <button class="icon-btn">🔔</button>
+                    <button class="icon-btn">💬</button>
+                    <button class="upload-btn">Upload</button>
+                    <div class="profile-avatar-small"></div>
+                </div>
+            </div>
+
+
+            <div class="profile-header">
+                <div class="profile-image-large">
+                   <img src="./IMG_4757.JPG" alt="">
+                </div>
+
+                <div class="profile-details">
+                    <div class="profile-name-row">
+                        <h1 class="profile-name">A.dakshh</h1>
+                        <span class="pro-badge">PRO ⚡</span>
+                    </div>
+                    <p class="profile-subtitle">Interface and Brand Designer</p>
+                    <p class="profile-location">based in San Antonio</p>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-dark">Follow</button>
+                        <button class="btn btn-light">Get in touch</button>
+                    </div>
+                </div>
+
+                <div class="profile-right">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-label">Followers</div>
+                            <div class="stat-value">2,985</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Following</div>
+                            <div class="stat-value">132</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Likes</div>
+                            <div class="stat-value">548</div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <div class="action-icon orange">🎨</div>
+                        <div class="action-icon purple">🔗</div>
+                        <div class="action-icon dark">⚙️</div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="tabs-section">
+                <div class="tab active">Work <sup>54</sup></div>
+                <div class="tab">Moodboards</div>
+                <div class="tab">Likes</div>
+                <div class="tab">About</div>
+            </div>
+
+   
+            <div class="projects-container">
+          
+                <div class="project-card">
+                    <div class="project-thumbnail" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+                        <img src="./IMG_4757.JPG" alt="">
+                        <div style="color: white; font-size: 48px;"></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-title">Dakshh</div>
+                        <div class="project-meta">
+                            <span class="project-category">Mobile UI, Research</span>
+                            <div class="project-stats">
+                                <span>❤️ 517</span>
+                                <span>👁️ 9.3k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            
+                <div class="project-card">
+                    <div class="project-thumbnail" style="background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);">
+                        <img src="IMG_4758.JPG" alt="">
+                        <div class="project-badge">11</div>
+                        
+                        <div style="font-size: 48px;"></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-title">Это я</div>
+                        <div class="project-meta">
+                            <span class="project-category">Web Interface</span>
+                            <div class="project-stats">
+                                <span>❤️ 981</span>
+                                <span>👁️ 14k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="project-card">
+                    <div class="project-thumbnail" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);">
+                        <img src="./5461037383878310173_121.jpg">
+                        <div class="project-badge">12</div>
+                        <div style="font-size: 48px;"></div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-title">это тоже я</div>
+                        <div class="project-meta">
+                            <span class="project-category">Mobile UI, Branding</span>
+                            <div class="project-stats">
+                                <span>❤️ 875</span>
+                                <span>👁️ 13.5k</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Project card hover effects
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
